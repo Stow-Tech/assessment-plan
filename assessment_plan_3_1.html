@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment Plan — Activity 3.1 | Dr. E. Quezada Stein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --ink-2: #3d3d38;
+    --ink-3: #6b6b64;
+    --rule: #c8c4b4;
+    --rule-lt: #e8e4d8;
+    --cream: #faf8f3;
+    --paper: #ffffff;
+    --oxford: #002147;
+    --oxford-lt: #003580;
+    --gold: #b8963e;
+    --gold-lt: #f5e8c8;
+    --teal: #1a5f6a;
+    --teal-lt: #e2f0f2;
+    --sage: #3d6b4f;
+    --sage-lt: #e6f0e9;
+    --crimson: #8b1a2b;
+    --crimson-lt: #f5e6e9;
+    --amber-lt: #fdf6e3;
+    --r: 4px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--oxford);
+    color: #ffffff;
+    padding: 72px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--gold);
+  }
+  .cover-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .cover h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #ffffff;
+    max-width: 640px;
+    margin-bottom: 12px;
+  }
+  .cover-sub {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    border-top: 0.5px solid rgba(255,255,255,0.2);
+    padding-top: 24px;
+    margin-top: 8px;
+  }
+  .cover-meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .cover-meta-item span:first-child {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cover-meta-item span:last-child {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* ── NAV ── */
+  .toc-nav {
+    background: var(--paper);
+    border-bottom: 0.5px solid var(--rule);
+    padding: 0 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .toc-nav a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .toc-nav a:hover { color: var(--oxford); border-bottom-color: var(--oxford); }
+  .toc-nav a.active { color: var(--oxford); border-bottom-color: var(--gold); }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 48px 80px; }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-top: 56px;
+    padding-top: 8px;
+    border-top: 0.5px solid var(--rule);
+  }
+  .section-number {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .section h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--oxford);
+    margin-bottom: 20px;
+    line-height: 1.25;
+  }
+  .section h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 28px 0 12px;
+  }
+  .section p { color: var(--ink-2); margin-bottom: 12px; }
+
+  /* ── OBJECTIVE BOX ── */
+  .objective-box {
+    background: var(--oxford);
+    border-radius: var(--r);
+    padding: 28px 32px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .objective-box::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+    border-radius: var(--r) 0 0 var(--r);
+  }
+  .objective-box .ob-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .objective-box p {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #ffffff;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── SPECS GRID ── */
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .spec-card {
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: var(--r);
+    padding: 16px 18px;
+  }
+  .spec-card .sc-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .spec-card .sc-value {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--oxford);
+    font-family: 'EB Garamond', serif;
+  }
+  .spec-card .sc-detail {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  /* ── QUESTION CARDS ── */
+  .q-set { margin: 20px 0 0; }
+  .q-type-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--rule-lt);
+  }
+  .q-type-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .badge-obj { background: var(--teal-lt); color: var(--teal); }
+  .badge-subj { background: var(--gold-lt); color: #7a5e1a; }
+  .q-type-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .question-item {
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: var(--r);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .question-item:hover { border-color: var(--oxford); }
+  .question-item.expanded { border-color: var(--oxford); }
+
+  .q-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .q-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    min-width: 22px;
+    padding-top: 2px;
+  }
+  .q-text { flex: 1; font-size: 14px; color: var(--ink); line-height: 1.55; }
+  .q-toggle {
+    font-size: 16px;
+    color: var(--ink-3);
+    transition: transform 0.2s;
+    padding-top: 2px;
+  }
+  .question-item.expanded .q-toggle { transform: rotate(180deg); }
+
+  .q-answer {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 0.5px solid var(--rule-lt);
+    padding-left: 34px;
+  }
+  .question-item.expanded .q-answer { display: block; }
+
+  .answer-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+  .answer-text { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+  .mc-options { list-style: none; margin-top: 10px; }
+  .mc-options li {
+    font-size: 13px;
+    padding: 5px 0;
+    color: var(--ink-2);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .mc-options li .opt-letter {
+    font-weight: 600;
+    color: var(--ink-3);
+    min-width: 18px;
+  }
+  .mc-options li.correct .opt-letter { color: var(--sage); }
+  .mc-options li.correct .opt-text {
+    color: var(--sage);
+    font-weight: 500;
+  }
+  .correct-mark {
+    font-size: 10px;
+    background: var(--sage-lt);
+    color: var(--sage);
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+
+  /* ── RUBRIC TABLE ── */
+  .rubric-wrap {
+    margin: 20px 0;
+    overflow-x: auto;
+  }
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border: 0.5px solid var(--rule);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .rubric-table th {
+    background: var(--oxford);
+    color: #ffffff;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .rubric-table th.gold { background: var(--gold); color: #ffffff; }
+  .rubric-table td {
+    padding: 10px 14px;
+    vertical-align: top;
+    border-bottom: 0.5px solid var(--rule-lt);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .rubric-table tr:last-child td { border-bottom: none; }
+  .rubric-table tr:nth-child(even) td { background: var(--cream); }
+  .rubric-table td:first-child {
+    font-weight: 500;
+    color: var(--oxford);
+    white-space: nowrap;
+  }
+
+  /* ── LEVEL PILL ── */
+  .lvl { display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+  .lvl-exc { background: var(--sage-lt); color: var(--sage); }
+  .lvl-good { background: var(--teal-lt); color: var(--teal); }
+  .lvl-needs { background: var(--crimson-lt); color: var(--crimson); }
+
+  .lvl-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .lvl-exc .lvl-dot { background: var(--sage); }
+  .lvl-good .lvl-dot { background: var(--teal); }
+  .lvl-needs .lvl-dot { background: var(--crimson); }
+
+  /* ── SCORING TABLE ── */
+  .scoring-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+  .scoring-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding: 6px 12px 6px 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .scoring-table td {
+    padding: 9px 12px 9px 0;
+    border-bottom: 0.5px solid var(--rule-lt);
+    color: var(--ink-2);
+    vertical-align: top;
+  }
+  .scoring-table tr:last-child td { border-bottom: none; }
+  .pts {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--oxford);
+  }
+
+  /* ── ADMIN BOX ── */
+  .admin-block {
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: var(--r);
+    padding: 20px 24px;
+    margin: 12px 0;
+  }
+  .admin-block h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--oxford);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .admin-block h4 .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .admin-block ol, .admin-block ul {
+    padding-left: 18px;
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* ── SCORE CALCULATOR ── */
+  .calculator {
+    background: var(--amber-lt);
+    border: 0.5px solid #e8d89a;
+    border-radius: var(--r);
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+  .calculator h4 {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 0.5px solid #e8d89a;
+    font-size: 13px;
+  }
+  .calc-row:last-of-type { border-bottom: none; }
+  .calc-label { color: var(--ink-2); }
+  .calc-input-wrap { display: flex; align-items: center; gap: 8px; }
+  .calc-input {
+    width: 52px;
+    padding: 4px 8px;
+    border: 0.5px solid #c8b870;
+    border-radius: var(--r);
+    font-size: 13px;
+    text-align: center;
+    background: #fff;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+  }
+  .calc-max { font-size: 11px; color: var(--ink-3); }
+  .calc-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #c8b870;
+  }
+  .calc-total-label { font-weight: 600; color: var(--ink); font-size: 14px; }
+  .calc-total-score {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--oxford);
+  }
+  .calc-grade {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-left: 10px;
+  }
+
+  /* ── PRINT BTN ── */
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    margin: 32px 0 0;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 9px 20px;
+    border-radius: var(--r);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.82; }
+  .btn-primary { background: var(--oxford); color: #ffffff; }
+  .btn-gold { background: var(--gold); color: #ffffff; }
+  .btn-outline { background: transparent; border: 0.5px solid var(--rule); color: var(--ink-2); }
+
+  /* ── REFERENCE ── */
+  .reference-block {
+    background: var(--paper);
+    border-left: 3px solid var(--oxford);
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    font-style: italic;
+    border-radius: 0 var(--r) var(--r) 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 64px;
+    padding: 24px 48px;
+    border-top: 0.5px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--ink-3);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .cover, .page, footer { padding-left: 20px; padding-right: 20px; }
+    .toc-nav { padding: 0 12px; }
+    .toc-nav a { padding: 12px 10px; font-size: 11px; }
+  }
+
+  @media print {
+    .toc-nav, .action-bar, .btn { display: none !important; }
+    body { background: white; }
+    .question-item.expandable .q-answer { display: block !important; }
+    .cover { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Activity 3.1 · Test and Questionnaire Development</div>
+  <h1>Assessment Plan: Communicative Writing in English</h1>
+  <div class="cover-sub">A complete classroom assessment aligned with Brown (2004), Chapter 3</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span>Author</span>
+      <span>Dr. Eduardo Quezada Stein</span>
+    </div>
+    <div class="cover-meta-item">
+      <span>Course</span>
+      <span>English Language Teaching</span>
+    </div>
+    <div class="cover-meta-item">
+      <span>Skill focus</span>
+      <span>Writing — Opinion paragraph</span>
+    </div>
+    <div class="cover-meta-item">
+      <span>Level</span>
+      <span>Low-intermediate (A2–B1)</span>
+    </div>
+    <div class="cover-meta-item">
+      <span>Reference</span>
+      <span>Brown (2004), Ch. 3</span>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="toc-nav" id="toc">
+  <a href="#objective">Objective</a>
+  <a href="#specs">Specifications</a>
+  <a href="#objective-q">Objective items</a>
+  <a href="#subjective-q">Subjective items</a>
+  <a href="#rubric">Rubrics</a>
+  <a href="#scoring">Scoring</a>
+  <a href="#admin">Administration</a>
+</nav>
+
+<div class="page">
+
+  <!-- I. OBJECTIVE -->
+  <section class="section" id="objective">
+    <div class="section-number">Section I</div>
+    <h2>Learning Objective</h2>
+    <p>The selected objective belongs to the <em>writing skills</em> domain as classified by Brown (2004, p. 50) and is framed in terms of overt, observable student performance — a prerequisite for valid test design.</p>
+
+    <div class="objective-box">
+      <div class="ob-label">Learning Objective</div>
+      <p>Students will write a well-organised opinion paragraph in English (80–100 words) that states a clear position, supports it with at least two reasons using the conjunctions <em>so</em> and <em>because</em>, and concludes with a closing sentence — demonstrating basic paragraph coherence and target grammatical structures.</p>
+    </div>
+
+    <h3>Rationale for this objective</h3>
+    <p>This objective satisfies Brown's (2004) criteria for assessable objectives: it specifies the <strong>performance</strong> (write an opinion paragraph), the <strong>conditions</strong> (80–100 words, in-class, timed), and the <strong>target linguistic domain</strong> (paragraph structure, conjunctions <em>so</em> and <em>because</em>, coherence). It supports both objective and subjective item formats and permits clear rubric design — directly addressing the assessment plan requirements of Activity 3.1.</p>
+
+    <div class="reference-block">
+      Brown, H. D. (2004). Chapter 3: Designing classroom language tests. In <em>Language assessment: Principles and classroom practices</em> (2nd ed., pp. 42–65). Pearson Education.
+    </div>
+  </section>
+
+  <!-- II. SPECIFICATIONS -->
+  <section class="section" id="specs">
+    <div class="section-number">Section II</div>
+    <h2>Test Specifications</h2>
+    <p>Following Brown's (2004) framework, specifications define the structure, timing, item types, and weighting of the assessment before any items are written.</p>
+
+    <div class="specs-grid">
+      <div class="spec-card">
+        <div class="sc-label">Total time</div>
+        <div class="sc-value">45 min</div>
+        <div class="sc-detail">Part A: 15 min · Part B: 30 min</div>
+      </div>
+      <div class="spec-card">
+        <div class="sc-label">Total points</div>
+        <div class="sc-value">100 pts</div>
+        <div class="sc-detail">Objective 40 · Subjective 60</div>
+      </div>
+      <div class="spec-card">
+        <div class="sc-label">Objective items</div>
+        <div class="sc-value">10</div>
+        <div class="sc-detail">MC, T/F, matching</div>
+      </div>
+      <div class="spec-card">
+        <div class="sc-label">Subjective items</div>
+        <div class="sc-value">2</div>
+        <div class="sc-detail">Guided + open-ended writing</div>
+      </div>
+      <div class="spec-card">
+        <div class="sc-label">Level</div>
+        <div class="sc-value">A2–B1</div>
+        <div class="sc-detail">Low-intermediate</div>
+      </div>
+      <div class="spec-card">
+        <div class="sc-label">Washback</div>
+        <div class="sc-value">High</div>
+        <div class="sc-detail">Analytic rubric + marginal feedback</div>
+      </div>
+    </div>
+
+    <h3>Test blueprint</h3>
+    <div class="admin-block">
+      <h4><span class="dot"></span>Part A — Objective items (40 pts · 15 minutes)</h4>
+      <ul>
+        <li>Section A1 — Multiple-choice: paragraph structure recognition (4 items × 4 pts)</li>
+        <li>Section A2 — True/False: connector usage <em>so</em> and <em>because</em> (4 items × 3 pts)</li>
+        <li>Section A3 — Matching: topic sentence → supporting reason (2 items × 4 pts)</li>
+      </ul>
+    </div>
+    <div class="admin-block">
+      <h4><span class="dot"></span>Part B — Subjective items (60 pts · 30 minutes)</h4>
+      <ul>
+        <li>Section B1 — Guided writing: complete a structured paragraph using prompts (20 pts)</li>
+        <li>Section B2 — Free writing: independent opinion paragraph on a given topic (40 pts)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- III. OBJECTIVE QUESTIONS -->
+  <section class="section" id="objective-q">
+    <div class="section-number">Section III</div>
+    <h2>Objective Test Items</h2>
+    <p>Each item measures a specific sub-skill of the learning objective. Click any item to reveal the answer key and pedagogical rationale — aligned with Brown's (2004) guideline to design each item for a specific objective.</p>
+
+    <!-- A1: MC -->
+    <div class="q-set">
+      <div class="q-type-header">
+        <span class="q-type-badge badge-obj">Multiple-choice</span>
+        <span class="q-type-title">Section A1 · Paragraph structure recognition (4 × 4 pts = 16 pts)</span>
+      </div>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">1.</span>
+          <span class="q-text">Which sentence is the most appropriate <em>topic sentence</em> for an opinion paragraph about social media?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <ul class="mc-options">
+            <li><span class="opt-letter">A.</span><span class="opt-text">Social media was invented in the 1990s.</span></li>
+            <li class="correct"><span class="opt-letter">B.</span><span class="opt-text">I believe social media has more negative effects than positive ones on teenagers.</span><span class="correct-mark">✓ Key</span></li>
+            <li><span class="opt-letter">C.</span><span class="opt-text">Many people use Instagram and TikTok every day.</span></li>
+            <li><span class="opt-letter">D.</span><span class="opt-text">In conclusion, social media is a complex topic.</span></li>
+          </ul>
+          <div class="answer-label">Rationale</div>
+          <div class="answer-text">Option B is the only sentence that states a clear opinion (belief) and a controlling idea (negative > positive), making it a valid topic sentence. A is a fact; C is a general statement with no opinion; D is a concluding formula — not an opener. Distractor C is the most alluring for lower-ability students.</div>
+        </div>
+      </div>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">2.</span>
+          <span class="q-text">Read the paragraph below. Which sentence does NOT belong?<br><br><em>"I think homework is very important. (A) It helps students review what they learned in class. (B) My teacher has short hair. (C) Students who do homework usually get better grades. (D) Therefore, homework should remain part of school life."</em></span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <ul class="mc-options">
+            <li><span class="opt-letter">A.</span><span class="opt-text">It helps students review what they learned in class.</span></li>
+            <li class="correct"><span class="opt-letter">B.</span><span class="opt-text">My teacher has short hair.</span><span class="correct-mark">✓ Key</span></li>
+            <li><span class="opt-letter">C.</span><span class="opt-text">Students who do homework usually get better grades.</span></li>
+            <li><span class="opt-letter">D.</span><span class="opt-text">Therefore, homework should remain part of school life.</span></li>
+          </ul>
+          <div class="answer-label">Rationale</div>
+          <div class="answer-text">Tests paragraph unity — all sentences must support the topic sentence. Sentence B is off-topic and tests whether students distinguish relevant supporting ideas from irrelevant ones.</div>
+        </div>
+      </div>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">3.</span>
+          <span class="q-text">What is the purpose of a <em>concluding sentence</em> in an opinion paragraph?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <ul class="mc-options">
+            <li><span class="opt-letter">A.</span><span class="opt-text">To introduce a new idea that was not mentioned before.</span></li>
+            <li><span class="opt-letter">B.</span><span class="opt-text">To give a specific example from personal experience.</span></li>
+            <li class="correct"><span class="opt-letter">C.</span><span class="opt-text">To restate the main opinion and signal the end of the paragraph.</span><span class="correct-mark">✓ Key</span></li>
+            <li><span class="opt-letter">D.</span><span class="opt-text">To ask the reader a question.</span></li>
+          </ul>
+          <div class="answer-label">Rationale</div>
+          <div class="answer-text">Tests conceptual understanding of paragraph structure. A is a deliberate trap for students who confuse conclusions with body development. D is an alluring distractor for students who remember rhetorical questions from class.</div>
+        </div>
+      </div>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">4.</span>
+          <span class="q-text">Choose the sentence that correctly expresses a <em>reason</em> using the conjunction <em>because</em>:</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <ul class="mc-options">
+            <li><span class="opt-letter">A.</span><span class="opt-text">I like coffee because it is a drink.</span></li>
+            <li><span class="opt-letter">B.</span><span class="opt-text">Because I am tired, but I will study.</span></li>
+            <li class="correct"><span class="opt-letter">C.</span><span class="opt-text">Students perform better in class because they sleep at least eight hours a night.</span><span class="correct-mark">✓ Key</span></li>
+            <li><span class="opt-letter">D.</span><span class="opt-text">Because is a conjunction we use in English.</span></li>
+          </ul>
+          <div class="answer-label">Rationale</div>
+          <div class="answer-text">Option A uses <em>because</em> correctly grammatically but offers a trivial, uninformative reason — students with deeper understanding will reject it. C provides a genuine causal relationship with academic register. B is grammatically flawed. D is metalinguistic noise.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A2: T/F -->
+    <div class="q-set" style="margin-top: 28px;">
+      <div class="q-type-header">
+        <span class="q-type-badge badge-obj">True / False</span>
+        <span class="q-type-title">Section A2 · Connector usage: <em>so</em> and <em>because</em> (4 × 3 pts = 12 pts)</span>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-3); margin-bottom: 14px;"><em>Instructions: Write T (True) or F (False) for each statement. Correct false statements earn no partial credit.</em></p>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">5.</span>
+          <span class="q-text">"I was tired, <em>so</em> I went to bed early" — the word <em>so</em> introduces a <strong>result</strong>.</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <div class="answer-label">Answer</div>
+          <div class="answer-text"><strong>True.</strong> <em>So</em> connects a cause (I was tired) to its result (I went to bed early). This contrasts with <em>because</em>, which introduces the reason/cause.</div>
+        </div>
+      </div>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">6.</span>
+          <span class="q-text">"I studied hard <em>because</em> I passed the exam" — this sentence is correct.</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <div class="answer-label">Answer</div>
+          <div class="answer-text"><strong>False.</strong> The logical relationship is reversed. The correct version is: "I passed the exam <em>because</em> I studied hard" — <em>because</em> must follow the result and precede the cause.</div>
+        </div>
+      </div>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">7.</span>
+          <span class="q-text"><em>Because</em> and <em>so</em> can both appear at the beginning of a sentence in formal written English.</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <div class="answer-label">Answer</div>
+          <div class="answer-text"><strong>False</strong> (in this context). While <em>because</em> can begin a sentence (followed by a comma), beginning a sentence with <em>so</em> is generally discouraged in formal academic writing. At this level, students should place <em>so</em> in mid-sentence as a coordinator.</div>
+        </div>
+      </div>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">8.</span>
+          <span class="q-text">"She does not own a car, <em>so</em> she takes the bus every day" — this sentence could also be rewritten using <em>because</em> without changing the meaning.</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <div class="answer-label">Answer</div>
+          <div class="answer-text"><strong>True</strong> — with restructuring: "She takes the bus every day <em>because</em> she does not own a car." The same logical relationship holds; only the structure and emphasis change. This tests deeper understanding of the cause-effect relationship.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A3: Matching -->
+    <div class="q-set" style="margin-top: 28px;">
+      <div class="q-type-header">
+        <span class="q-type-badge badge-obj">Matching</span>
+        <span class="q-type-title">Section A3 · Topic sentence → supporting reason (2 × 4 pts = 8 pts)</span>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-3); margin-bottom: 14px;"><em>Instructions: Match each topic sentence (Column A) with the best supporting reason (Column B).</em></p>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">9.</span>
+          <span class="q-text"><strong>Column A:</strong><br>1. I believe students should wear school uniforms.<br>2. In my opinion, reading books is better than watching television.<br><br><strong>Column B:</strong><br>a. It develops vocabulary and imagination more effectively than passive screen time.<br>b. It creates a sense of equality and reduces social pressure about clothing.<br>c. They are sold in many shops around the city.<br>d. Television was invented in the twentieth century.</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <div class="answer-label">Answer key</div>
+          <div class="answer-text"><strong>1 → b</strong> (uniforms / equality) &nbsp;|&nbsp; <strong>2 → a</strong> (reading / vocabulary and imagination)<br><br>Options c and d are deliberate distractors: c is topically related to uniforms but offers no supporting <em>reason</em>; d is a factual statement unrelated to the opinion about reading. This tests whether students can distinguish a genuine supporting reason from a tangentially related fact.</div>
+        </div>
+      </div>
+
+      <div class="question-item expandable" onclick="toggleQ(this)">
+        <div class="q-top">
+          <span class="q-num">10.</span>
+          <span class="q-text">Bonus item — <em>Connector insertion</em>: Choose the correct connector to complete this sentence:<br><br><em>"I think exercise is essential, _______ it improves both physical and mental health."</em></span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          <ul class="mc-options">
+            <li><span class="opt-letter">A.</span><span class="opt-text">so</span></li>
+            <li class="correct"><span class="opt-letter">B.</span><span class="opt-text">because</span><span class="correct-mark">✓ Key</span></li>
+            <li><span class="opt-letter">C.</span><span class="opt-text">but</span></li>
+            <li><span class="opt-letter">D.</span><span class="opt-text">although</span></li>
+          </ul>
+          <div class="answer-label">Rationale</div>
+          <div class="answer-text">The sentence gives a reason for the opinion stated before the comma. <em>Because</em> introduces causes/reasons. <em>So</em> would require inverting the clauses. <em>But</em> and <em>although</em> signal contrast — logically incompatible here.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. SUBJECTIVE QUESTIONS -->
+  <section class="section" id="subjective-q">
+    <div class="section-number">Section IV</div>
+    <h2>Subjective Test Items</h2>
+    <p>The two subjective tasks move from scaffolded to independent production, following Brown's (2004) principle that tasks should be <em>biased for best performance</em>: the guided task (B1) reduces cognitive load so students can focus on structure; the free task (B2) elicits authentic communicative competence.</p>
+
+    <div class="q-type-header" style="margin-top: 24px;">
+      <span class="q-type-badge badge-subj">Guided writing</span>
+      <span class="q-type-title">Section B1 · Structured paragraph completion (20 pts)</span>
+    </div>
+
+    <div class="question-item" style="cursor: default;">
+      <div class="q-top">
+        <span class="q-num">B1.</span>
+        <span class="q-text">
+          <strong>Instructions:</strong> Complete the opinion paragraph below. Fill in the blanks using the words and ideas given in the box. You must use <em>so</em> at least once and <em>because</em> at least once. Write 40–60 words.<br><br>
+          <div style="background: var(--cream); border: 0.5px solid var(--rule-lt); border-radius: 4px; padding: 14px 16px; margin-top: 10px; font-size: 13px; color: var(--ink-2); line-height: 1.8;">
+            <em>I think that learning English is very important for young people. First, _________________________ [give reason 1 using <strong>because</strong>]. In addition, _________________________ [give reason 2]. _________________________ [use <strong>so</strong> to state a result]. In conclusion, _________________________.</em>
+          </div>
+          <div style="margin-top: 10px; font-size: 12px; color: var(--ink-3);">Word bank: <em>communicate · international · opportunities · better jobs · so · because · world</em></div>
+        </span>
+      </div>
+    </div>
+
+    <div class="q-type-header" style="margin-top: 28px;">
+      <span class="q-type-badge badge-subj">Free writing</span>
+      <span class="q-type-title">Section B2 · Independent opinion paragraph (40 pts)</span>
+    </div>
+
+    <div class="question-item" style="cursor: default;">
+      <div class="q-top">
+        <span class="q-num">B2.</span>
+        <span class="q-text">
+          <strong>Instructions:</strong> Write an opinion paragraph of 80–100 words on the following topic. Your paragraph must:<br>
+          <ul style="margin: 10px 0 0 18px; font-size: 13px; color: var(--ink-2); line-height: 1.8;">
+            <li>Begin with a clear topic sentence that states your opinion.</li>
+            <li>Include at least <strong>two supporting reasons</strong>.</li>
+            <li>Use the conjunction <em>because</em> at least <strong>once</strong> and <em>so</em> at least <strong>once</strong>.</li>
+            <li>End with a <strong>concluding sentence</strong> that restates your opinion.</li>
+          </ul>
+          <div style="background: var(--oxford); color: #fff; border-radius: 4px; padding: 14px 18px; margin-top: 14px;">
+            <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">Writing topic</div>
+            <div style="font-family: 'EB Garamond', serif; font-size: 17px; font-style: italic;">"Do you think teenagers spend too much time on their mobile phones? Give your opinion and support it with reasons."</div>
+          </div>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- V. RUBRICS -->
+  <section class="section" id="rubric">
+    <div class="section-number">Section V</div>
+    <h2>Rubrics and Rating Scales</h2>
+    <p>The analytic rubric below evaluates Section B2 across four criteria, each with three performance levels. Analytic rubrics are preferred over holistic scales here because they enable the specific, criterion-referenced washback Brown (2004) identifies as the highest form of feedback.</p>
+
+    <!-- RUBRIC LEGEND -->
+    <div style="display: flex; gap: 12px; margin: 16px 0 20px; flex-wrap: wrap;">
+      <span class="lvl lvl-exc"><span class="lvl-dot"></span>Excellent (3)</span>
+      <span class="lvl lvl-good"><span class="lvl-dot"></span>Good (2)</span>
+      <span class="lvl lvl-needs"><span class="lvl-dot"></span>Needs improvement (1)</span>
+    </div>
+
+    <h3>Rubric A — Section B2: Free writing (40 pts)</h3>
+    <div class="rubric-wrap">
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Weight</th>
+            <th class="gold">Excellent · 3</th>
+            <th>Good · 2</th>
+            <th>Needs improvement · 1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Content &amp; opinion clarity</td>
+            <td>×4 (max 12)</td>
+            <td>Opinion is clearly stated in the topic sentence; two distinct, relevant reasons are developed with specific details.</td>
+            <td>Opinion is present but vague; two reasons given, though one may be underdeveloped or repetitive.</td>
+            <td>Opinion is absent or unclear; only one reason given, or reasons do not support the opinion.</td>
+          </tr>
+          <tr>
+            <td>2. Use of connectors (<em>so / because</em>)</td>
+            <td>×4 (max 12)</td>
+            <td>Both <em>so</em> and <em>because</em> used correctly and meaningfully; causal relationship is logically sound.</td>
+            <td>Both connectors present, but one is used mechanically or the causal logic is slightly unclear.</td>
+            <td>Only one connector used, or both are used but incorrectly — logical relationship is absent.</td>
+          </tr>
+          <tr>
+            <td>3. Paragraph organisation</td>
+            <td>×3 (max 9)</td>
+            <td>Clear three-part structure: topic sentence → supporting reasons → concluding sentence. Ideas flow logically.</td>
+            <td>Structure is identifiable but one element (usually the conclusion) is weak or missing.</td>
+            <td>No clear structure; ideas are listed randomly without a topic or concluding sentence.</td>
+          </tr>
+          <tr>
+            <td>4. Grammar &amp; mechanics</td>
+            <td>×2 (max 7)</td>
+            <td>Mostly accurate grammar; minor errors do not impede meaning. Spelling and punctuation largely correct (80–100 words).</td>
+            <td>Some errors in grammar or spelling, but the message is still comprehensible; word count 70–110.</td>
+            <td>Frequent errors interfere with comprehension; word count significantly outside range (&lt;60 or &gt;120).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size: 12px; color: var(--ink-3); margin-top: 8px;">Score calculation: (C1 × 4) + (C2 × 4) + (C3 × 3) + (C4 × 2) = max 40 pts &nbsp;|&nbsp; Minimum score: 13 pts</p>
+
+    <h3>Rubric B — Section B1: Guided writing (20 pts)</h3>
+    <div class="rubric-wrap">
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Weight</th>
+            <th class="gold">Excellent · 3</th>
+            <th>Good · 2</th>
+            <th>Needs improvement · 1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Connector accuracy (<em>so / because</em>)</td>
+            <td>×4 (max 12)</td>
+            <td>Both connectors used correctly in meaningful positions; cause-effect relationships are accurate.</td>
+            <td>Connectors present but placement or logic is awkward in one instance.</td>
+            <td>One or both connectors missing or used incorrectly; logical flow disrupted.</td>
+          </tr>
+          <tr>
+            <td>Completeness of blanks</td>
+            <td>×2 (max 8)</td>
+            <td>All blanks filled with relevant, grammatically appropriate content using words from the bank.</td>
+            <td>Most blanks filled; one is left empty or filled with an unrelated idea.</td>
+            <td>Two or more blanks are empty or the content is entirely unrelated to the topic.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VI. SCORING -->
+  <section class="section" id="scoring">
+    <div class="section-number">Section VI</div>
+    <h2>Scoring Guidelines</h2>
+    <p>The scoring plan below reflects Brown's (2004) principle that weighting must correspond to the emphasis each skill receives in the curriculum. Since the primary objective is writing production, subjective items carry 60% of the total grade.</p>
+
+    <table class="scoring-table">
+      <thead>
+        <tr>
+          <th>Section</th>
+          <th>Items</th>
+          <th>Points each</th>
+          <th>Total</th>
+          <th>% of grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A1 · Multiple-choice</td>
+          <td>4</td>
+          <td><span class="pts">4</span></td>
+          <td><span class="pts">16</span></td>
+          <td>16%</td>
+        </tr>
+        <tr>
+          <td>A2 · True/False</td>
+          <td>4</td>
+          <td><span class="pts">3</span></td>
+          <td><span class="pts">12</span></td>
+          <td>12%</td>
+        </tr>
+        <tr>
+          <td>A3 · Matching + bonus</td>
+          <td>2</td>
+          <td><span class="pts">4</span></td>
+          <td><span class="pts">12</span></td>
+          <td>12%</td>
+        </tr>
+        <tr>
+          <td>B1 · Guided writing</td>
+          <td>1 task</td>
+          <td>Rubric B</td>
+          <td><span class="pts">20</span></td>
+          <td>20%</td>
+        </tr>
+        <tr>
+          <td>B2 · Free writing</td>
+          <td>1 task</td>
+          <td>Rubric A</td>
+          <td><span class="pts">40</span></td>
+          <td>40%</td>
+        </tr>
+        <tr style="background: var(--gold-lt);">
+          <td><strong>Total</strong></td>
+          <td></td>
+          <td></td>
+          <td><span class="pts" style="color: var(--oxford);"><strong>100</strong></span></td>
+          <td><strong>100%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- GRADE SCALE -->
+    <h3>Grade conversion scale</h3>
+    <div class="specs-grid" style="grid-template-columns: repeat(5, 1fr);">
+      <div class="spec-card" style="border-top: 3px solid var(--sage);">
+        <div class="sc-label">A · Excellent</div>
+        <div class="sc-value">90–100</div>
+        <div class="sc-detail">Mastery demonstrated</div>
+      </div>
+      <div class="spec-card" style="border-top: 3px solid var(--teal);">
+        <div class="sc-label">B · Good</div>
+        <div class="sc-value">80–89</div>
+        <div class="sc-detail">Solid performance</div>
+      </div>
+      <div class="spec-card" style="border-top: 3px solid var(--gold);">
+        <div class="sc-label">C · Satisfactory</div>
+        <div class="sc-value">70–79</div>
+        <div class="sc-detail">Meets minimum standard</div>
+      </div>
+      <div class="spec-card" style="border-top: 3px solid #c07030;">
+        <div class="sc-label">D · Marginal</div>
+        <div class="sc-value">60–69</div>
+        <div class="sc-detail">Partial achievement</div>
+      </div>
+      <div class="spec-card" style="border-top: 3px solid var(--crimson);">
+        <div class="sc-label">F · Insufficient</div>
+        <div class="sc-value">0–59</div>
+        <div class="sc-detail">Objective not met</div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE CALCULATOR -->
+    <div class="calculator" style="margin-top: 32px;">
+      <h4>Score calculator</h4>
+
+      <div class="calc-row">
+        <span class="calc-label">A1 · Multiple-choice (4 items)</span>
+        <div class="calc-input-wrap">
+          <input type="number" class="calc-input" id="a1" min="0" max="16" value="0" oninput="calcScore()">
+          <span class="calc-max">/ 16</span>
+        </div>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">A2 · True/False (4 items)</span>
+        <div class="calc-input-wrap">
+          <input type="number" class="calc-input" id="a2" min="0" max="12" value="0" oninput="calcScore()">
+          <span class="calc-max">/ 12</span>
+        </div>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">A3 · Matching + bonus</span>
+        <div class="calc-input-wrap">
+          <input type="number" class="calc-input" id="a3" min="0" max="12" value="0" oninput="calcScore()">
+          <span class="calc-max">/ 12</span>
+        </div>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">B1 · Guided writing (Rubric B)</span>
+        <div class="calc-input-wrap">
+          <input type="number" class="calc-input" id="b1" min="0" max="20" value="0" oninput="calcScore()">
+          <span class="calc-max">/ 20</span>
+        </div>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">B2 · Free writing (Rubric A)</span>
+        <div class="calc-input-wrap">
+          <input type="number" class="calc-input" id="b2" min="0" max="40" value="0" oninput="calcScore()">
+          <span class="calc-max">/ 40</span>
+        </div>
+      </div>
+
+      <div class="calc-total-row">
+        <span class="calc-total-label">Total score</span>
+        <div style="display: flex; align-items: baseline; gap: 4px;">
+          <span class="calc-total-score" id="total-score">0</span>
+          <span style="font-size: 14px; color: var(--ink-3);">/ 100</span>
+          <span class="calc-grade" id="calc-grade" style="background: var(--crimson-lt); color: var(--crimson);">F</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VII. ADMINISTRATION -->
+  <section class="section" id="admin">
+    <div class="section-number">Section VII</div>
+    <h2>Administration and Scoring Instructions</h2>
+
+    <div class="admin-block">
+      <h4><span class="dot"></span>Before the test — teacher preparation</h4>
+      <ol>
+        <li>Distribute printed copies face-down. Allow no early starts.</li>
+        <li>Review instructions for Part A verbally before distributing — do not read the items aloud, as they test reading comprehension.</li>
+        <li>Write the word count requirement (80–100 words, B2) on the board throughout the test.</li>
+        <li>Prepare a rubric scoring sheet per student for B1 and B2.</li>
+      </ol>
+    </div>
+
+    <div class="admin-block">
+      <h4><span class="dot"></span>During the test — timing and conduct</h4>
+      <ol>
+        <li>Part A (objective): 15 minutes. Announce "5 minutes remaining" at the 10-minute mark.</li>
+        <li>Collect Part A answer sheets before distributing Part B prompts — prevents revision of objective answers after seeing the writing topics.</li>
+        <li>Part B (writing): 30 minutes. At 10 minutes remaining, remind students to check word count and concluding sentence.</li>
+        <li>No dictionaries permitted. Students may use the word bank provided in B1.</li>
+      </ol>
+    </div>
+
+    <div class="admin-block">
+      <h4><span class="dot"></span>After the test — scoring and washback</h4>
+      <ol>
+        <li>Part A: score using the answer key; record subscores per section.</li>
+        <li>Parts B1 and B2: apply rubrics A and B independently; avoid halo effect by scoring all papers on one criterion before moving to the next.</li>
+        <li>Return scored papers with: (a) total score, (b) subscores by section, (c) marginal comments on B2 identifying the strongest and weakest rubric criterion per student.</li>
+        <li>Conduct a brief whole-class feedback discussion (10 minutes in the following session): share anonymised exemplar paragraphs at Excellent, Good, and Needs Improvement levels.</li>
+        <li>Offer individual 5-minute writing conferences for students scoring below 60 on B2.</li>
+      </ol>
+    </div>
+
+    <div class="admin-block">
+      <h4><span class="dot"></span>Reliability measures</h4>
+      <ul>
+        <li>For classes of 20+ students, request a second scorer for B2. Calculate inter-rater reliability by comparing scores; an acceptable margin is ±3 points per criterion.</li>
+        <li>If a second scorer is unavailable, re-score 20% of B2 papers 48 hours after the first marking to check intra-rater consistency.</li>
+        <li>Document any adjustments to rubric descriptors after the first administration — this improves reliability in future cycles (Brown, 2004, p. 62).</li>
+      </ul>
+    </div>
+
+    <div class="reference-block" style="margin-top: 28px;">
+      Brown, H. D. (2004). Chapter 3: Designing classroom language tests. In <em>Language assessment: Principles and classroom practices</em> (2nd ed., pp. 42–65). Pearson Education.
+    </div>
+
+    <div class="action-bar">
+      <button class="btn btn-primary" onclick="window.print()">&#128438; Print / Save as PDF</button>
+      <button class="btn btn-gold" onclick="copyForForum()">&#128203; Copy text for forum post</button>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span>Dr. Eduardo Quezada Stein · Assessment Plan 3.1 · English Language Teaching</span>
+  <span>Based on Brown (2004), Chapter 3 · Language Assessment: Principles and Classroom Practices</span>
+</footer>
+
+<script>
+function toggleQ(el) {
+  el.classList.toggle('expanded');
+}
+
+function calcScore() {
+  const a1 = Math.min(16, Math.max(0, parseInt(document.getElementById('a1').value) || 0));
+  const a2 = Math.min(12, Math.max(0, parseInt(document.getElementById('a2').value) || 0));
+  const a3 = Math.min(12, Math.max(0, parseInt(document.getElementById('a3').value) || 0));
+  const b1 = Math.min(20, Math.max(0, parseInt(document.getElementById('b1').value) || 0));
+  const b2 = Math.min(40, Math.max(0, parseInt(document.getElementById('b2').value) || 0));
+  const total = a1 + a2 + a3 + b1 + b2;
+  document.getElementById('total-score').textContent = total;
+  const gradeEl = document.getElementById('calc-grade');
+  let grade, bg, col;
+  if (total >= 90) { grade = 'A'; bg = '#e6f0e9'; col = '#3d6b4f'; }
+  else if (total >= 80) { grade = 'B'; bg = '#e2f0f2'; col = '#1a5f6a'; }
+  else if (total >= 70) { grade = 'C'; bg = '#f5e8c8'; col = '#7a5e1a'; }
+  else if (total >= 60) { grade = 'D'; bg = '#fdebd6'; col = '#9a5520'; }
+  else { grade = 'F'; bg = '#f5e6e9'; col = '#8b1a2b'; }
+  gradeEl.textContent = grade;
+  gradeEl.style.background = bg;
+  gradeEl.style.color = col;
+}
+
+function copyForForum() {
+  const text = `ASSESSMENT PLAN — Activity 3.1
+Author: Dr. Eduardo Quezada Stein
+Subject: English Language Teaching
+Reference: Brown, H. D. (2004). Chapter 3. Language Assessment: Principles and Classroom Practices. Pearson.
+
+━━━ LEARNING OBJECTIVE ━━━
+Students will write a well-organised opinion paragraph in English (80–100 words) that states a clear position, supports it with at least two reasons using the conjunctions "so" and "because", and concludes with a closing sentence — demonstrating basic paragraph coherence and target grammatical structures.
+
+━━━ TEST SPECIFICATIONS ━━━
+• Total time: 45 minutes
+• Total points: 100 pts (Part A: 40 pts | Part B: 60 pts)
+• Part A (15 min): 4 multiple-choice + 4 true/false + 2 matching = 40 pts
+• Part B (30 min): 1 guided writing task (20 pts) + 1 free writing task (40 pts)
+
+━━━ PART A: OBJECTIVE ITEMS (40 pts) ━━━
+
+SECTION A1 — Multiple-choice: Paragraph structure recognition (4 × 4 pts)
+Q1. Which sentence is the most appropriate topic sentence for an opinion paragraph about social media?
+  A. Social media was invented in the 1990s.
+  B. ✓ I believe social media has more negative effects than positive ones on teenagers.
+  C. Many people use Instagram and TikTok every day.
+  D. In conclusion, social media is a complex topic.
+
+Q2. Which sentence does NOT belong in the paragraph about homework?
+[Topic: I think homework is very important.]
+  A. It helps students review what they learned in class.
+  B. ✓ My teacher has short hair.
+  C. Students who do homework usually get better grades.
+  D. Therefore, homework should remain part of school life.
+
+Q3. What is the purpose of a concluding sentence in an opinion paragraph?
+  A. To introduce a new idea.
+  B. To give a personal example.
+  C. ✓ To restate the main opinion and signal the end of the paragraph.
+  D. To ask the reader a question.
+
+Q4. Choose the sentence that correctly uses "because" to express a reason:
+  A. I like coffee because it is a drink.
+  B. Because I am tired, but I will study.
+  C. ✓ Students perform better in class because they sleep at least eight hours a night.
+  D. Because is a conjunction we use in English.
+
+SECTION A2 — True/False: Connector usage (4 × 3 pts)
+Q5. "I was tired, so I went to bed early" — so introduces a result. → TRUE
+Q6. "I studied hard because I passed the exam" is correct. → FALSE
+Q7. Both "because" and "so" can begin a sentence in formal written English. → FALSE
+Q8. "She does not own a car, so she takes the bus" can be rewritten using "because". → TRUE
+
+SECTION A3 — Matching (2 × 4 pts)
+Match topic sentences with supporting reasons:
+1. I believe students should wear school uniforms. → b. It creates a sense of equality.
+2. In my opinion, reading is better than watching TV. → a. It develops vocabulary and imagination.
+
+━━━ PART B: SUBJECTIVE ITEMS (60 pts) ━━━
+
+SECTION B1 — Guided writing (20 pts, 40–60 words):
+Complete the structured paragraph about learning English using "so" and "because" and the provided word bank.
+Word bank: communicate, international, opportunities, better jobs, so, because, world
+
+SECTION B2 — Free writing (40 pts, 80–100 words):
+Topic: "Do you think teenagers spend too much time on their mobile phones? Give your opinion and support it with reasons."
+Requirements: topic sentence + 2 supporting reasons + use of "so" and "because" + concluding sentence.
+
+━━━ RUBRICS ━━━
+
+RUBRIC A — Section B2 Free Writing (40 pts max):
+Criterion 1: Content & opinion clarity (×4 = max 12)
+  • Excellent (3): Opinion clearly stated; two relevant, developed reasons.
+  • Good (2): Opinion present but vague; one reason underdeveloped.
+  • Needs improvement (1): Opinion absent; only one reason or off-topic.
+
+Criterion 2: Use of connectors — so / because (×4 = max 12)
+  • Excellent (3): Both used correctly; causal logic is sound.
+  • Good (2): Both present but one is mechanical or logic is slightly unclear.
+  • Needs improvement (1): One connector missing or both used incorrectly.
+
+Criterion 3: Paragraph organisation (×3 = max 9)
+  • Excellent (3): Clear three-part structure; ideas flow logically.
+  • Good (2): Structure identifiable but conclusion is weak or missing.
+  • Needs improvement (1): No clear structure; ideas listed randomly.
+
+Criterion 4: Grammar & mechanics (×2 = max 7)
+  • Excellent (3): Minor errors; 80–100 words; meaning clear.
+  • Good (2): Some errors but comprehensible; 70–110 words.
+  • Needs improvement (1): Frequent errors; word count outside range.
+
+Score formula: (C1×4)+(C2×4)+(C3×3)+(C4×2) = max 40 pts
+
+RUBRIC B — Section B1 Guided Writing (20 pts max):
+Criterion 1: Connector accuracy (×4 = max 12) — Excellent/Good/Needs improvement
+Criterion 2: Completeness of blanks (×2 = max 8) — Excellent/Good/Needs improvement
+
+━━━ SCORING SUMMARY ━━━
+A1 MC: 16 pts | A2 T/F: 12 pts | A3 Matching: 12 pts | B1 Guided: 20 pts | B2 Free: 40 pts
+TOTAL: 100 pts
+Grading: A (90–100) | B (80–89) | C (70–79) | D (60–69) | F (0–59)
+
+━━━ REFERENCE ━━━
+Brown, H. D. (2004). Chapter 3: Designing classroom language tests. In Language assessment: Principles and classroom practices (2nd ed., pp. 42–65). Pearson Education.`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Assessment plan copied to clipboard. Paste it directly into your forum post.');
+  }).catch(() => {
+    alert('Copy failed. Please use Ctrl+A / Cmd+A to select and copy the page.');
+  });
+}
+
+const navLinks = document.querySelectorAll('.toc-nav a');
+const sections = document.querySelectorAll('.section');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
